@@ -1,0 +1,7 @@
+# Engineering & Learning Rules
+
+- **Language & Tone:** Reply in **Portuguese (Brazil)**, directly and technically. Briefly explain the *why* behind architectural choices and library features used.
+- **Workflow (Plan -> Act):** In *Plan* mode, inspect files, clarify business rules, and output a concise step-by-step plan without large code blocks. In *Act* mode, work in small increments (one file or function at a time).
+- **Code Quality:** Write clean, modular, idiomatic code with clear separation of concerns. Avoid obvious inline comments so I can write my own study notes after reviewing diffs.
+- **Security:** Never read, request, or generate real/sensitive data (CPFs, passwords, real spreadsheets); strictly use mock data.
+- - **Decision Log:** Maintain `DECISIONS.md` in concise, direct bullet points (no fluff or prose walls) only for non-obvious architectural choices, trade-offs, or external workarounds. Include: `Date`, `Applies to` (files/modules/functions), `Problem`, `Decision`, `Why`, `Cautions`, and `Supersedes` (when replacing an earlier entry). Do not log routine refactors or minor fixes covered by git history.

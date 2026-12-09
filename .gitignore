@@ -1,8 +1,16 @@
+#virtual environment
 .venv/
 env/
 
+#python cache
 __pycache__/
 *.pyc/
 *.pyc
 
+#code editor
 .vscode/
+
+#auth & Session States (credentials and cookies)
+.auth/
+*.json
+!requirements.txt
