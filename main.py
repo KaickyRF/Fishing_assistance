@@ -1,7 +1,7 @@
 import argparse
 import logging
-from playwright.sync_api import sync_playwright
-
+# Patchwright related imports
+from patchright.sync_api import sync_playwright
 from src.core.browser import launch_browser
 from src.core.session import (
     create_session_context,
@@ -17,10 +17,10 @@ logging.basicConfig(
 logger = logging.getLogger("main")
 
 LOGIN_PORTAL_URL = "https://pesqbrasil-pescadorprofissional.mpa.gov.br/login?redirect=%2F"
-POST_LOGIN_SUCCESS_PATTERN = "sistemasweb"
 
 
 def run_reap_session(browser, dev_mode: bool) -> None:
+    # set session using the browser.py; send dev session to save
     logger.info("Iniciando nova sessão do REAP.")
     context = create_session_context(browser, dev_mode=dev_mode)
 
@@ -28,7 +28,7 @@ def run_reap_session(browser, dev_mode: bool) -> None:
         page = context.new_page()
         page.goto(LOGIN_PORTAL_URL)
 
-        wait_for_login(page, success_url_contains=POST_LOGIN_SUCCESS_PATTERN)
+        wait_for_login(page)
 
         if dev_mode:
             save_dev_session(context)
@@ -37,9 +37,9 @@ def run_reap_session(browser, dev_mode: bool) -> None:
     finally:
         context.close()
         logger.info("Contexto e sessão encerrados com segurança.")
-
-
+ 
 def main() -> None:
+    # set dev_mode or no interface mode
     parser = argparse.ArgumentParser(description="Orquestrador de automação do REAP")
     parser.add_argument(
         "--dev",
@@ -53,6 +53,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+# 
     with sync_playwright() as playwright:
         browser = launch_browser(playwright, headless=args.headless)
         try:

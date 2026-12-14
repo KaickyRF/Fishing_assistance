@@ -1,11 +1,13 @@
 import logging
 from pathlib import Path
 from typing import Optional
-from playwright.sync_api import Browser, BrowserContext, Page, TimeoutError
+
+from patchright.sync_api import Browser, BrowserContext, Page, TimeoutError
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_DEV_STATE_PATH = Path(".auth/state_dev.json")
+TARGET_DOMAIN = "pesqbrasil-pescadorprofissional.mpa.gov.br"
 
 
 def create_session_context(
@@ -13,6 +15,7 @@ def create_session_context(
     dev_mode: bool = False,
     state_path: Optional[Path] = None,
 ) -> BrowserContext:
+    # set session basic configs; also resume previous dev_mode
     target_state = state_path or DEFAULT_DEV_STATE_PATH
 
     if dev_mode and target_state.exists():
@@ -24,17 +27,21 @@ def create_session_context(
 
 def wait_for_login(
     page: Page,
-    success_url_contains: str,
     timeout_ms: int = 0,
 ) -> None:
+    #stops on login page; continue based in "/login" and card appear
     logger.info("Aguardando conclusão do login manual (Human-in-the-Loop)...")
     try:
         page.wait_for_url(
-            lambda url: success_url_contains in url,
+            lambda url: TARGET_DOMAIN in url and "/login" not in url,
             timeout=timeout_ms,
             wait_until="domcontentloaded",
         )
-        logger.info("Login detectado com sucesso. Assumindo controle da automação.")
+        
+        reap_card = page.locator(".br-card").filter(has_text="Manutenção anual (REAP)")
+        reap_card.wait_for(state="visible", timeout=timeout_ms)
+
+        logger.info("Login detectado com sucesso e elemento REAP visível. Assumindo controle da automação.")
     except TimeoutError:
         logger.error("Tempo limite excedido aguardando o login manual.")
         raise
