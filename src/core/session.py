@@ -1,6 +1,5 @@
 import logging
 from pathlib import Path
-from typing import Optional
 
 from patchright.sync_api import Browser, BrowserContext, Page, TimeoutError
 
@@ -13,7 +12,7 @@ TARGET_DOMAIN = "pesqbrasil-pescadorprofissional.mpa.gov.br"
 def create_session_context(
     browser: Browser,
     dev_mode: bool = False,
-    state_path: Optional[Path] = None,
+    state_path: Path | None = None,
 ) -> BrowserContext:
     # set session basic configs; also resume previous dev_mode
     target_state = state_path or DEFAULT_DEV_STATE_PATH
@@ -49,7 +48,7 @@ def wait_for_login(
 
 def save_dev_session(
     context: BrowserContext,
-    state_path: Optional[Path] = None,
+    state_path: Path | None = None,
 ) -> None:
     target_path = state_path or DEFAULT_DEV_STATE_PATH
     target_path.parent.mkdir(parents=True, exist_ok=True)

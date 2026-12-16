@@ -1,4 +1,5 @@
 import logging
+
 from patchright.sync_api import Browser, Playwright
 
 logger = logging.getLogger(__name__)

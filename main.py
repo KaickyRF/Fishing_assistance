@@ -1,7 +1,9 @@
 import argparse
 import logging
+
 # Patchwright related imports
 from patchright.sync_api import sync_playwright
+
 from src.core.browser import launch_browser
 from src.core.session import (
     create_session_context,
@@ -53,7 +55,6 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-# 
     with sync_playwright() as playwright:
         browser = launch_browser(playwright, headless=args.headless)
         try:

@@ -1,7 +1,22 @@
 # Engineering & Learning Rules
 
-- **Language & Tone:** Reply in **Portuguese (Brazil)**, directly and technically. Briefly explain the *why* behind architectural choices and library features used.
-- **Workflow (Plan -> Act):** In *Plan* mode, inspect files, clarify business rules, and output a concise step-by-step plan without large code blocks. In *Act* mode, work in small increments (one file or function at a time).
-- **Code Quality:** Write clean, modular, idiomatic code with clear separation of concerns. Avoid obvious inline comments so I can write my own study notes after reviewing diffs.
-- **Security:** Never read, request, or generate real/sensitive data (CPFs, passwords, real spreadsheets); strictly use mock data.
-- - **Decision Log:** Write this in english; maintain `DECISIONS.md` in concise, direct bullet points (no fluff or prose walls) only for non-obvious architectural choices, trade-offs, or external workarounds. Include: `Date`, `Applies to` (files/modules/functions), `Problem`, `Decision`, `Why`, `Cautions`, and `Supersedes` (when replacing an earlier entry). Do not log routine refactors or minor fixes covered by git history.
+## 1. Communication & Learning
+- Reply in **Portuguese (Brazil)**, directly and technically.
+- Briefly explain the *why* behind architectural choices and library features so I can learn from the diff.
+- Write clean, modular, idiomatic Python with strict **type hints**, but let **docstrings** for user (Google/NumPy style).
+- **No obvious inline comments:** Leave the code clean so I can write my own study notes after reviewing the diff.
+
+## 2. Architecture & Reusability (Automation)
+- **Page Object Model (POM):** Strictly separate locators/page interactions from business logic and form-filling flows so modules can be reused in future projects.
+- **Resilient Selectors & Waits:** Never use hardcoded sleeps (`time.sleep` or `page.wait_for_timeout`). Rely on Playwright's auto-waiting, explicit locators (`get_by_role`, `get_by_label`), or state-based waits (`wait_for`).
+- **Explicit Error Handling:** Never swallow exceptions silently. Log context clearly and `raise` the error so failures are traceable.
+
+## 3. Cline Workflow (Plan vs. Act)
+- **Plan Mode:** Inspect relevant files first, clarify edge cases or form rules, and present a concise step-by-step plan without large code blocks.
+- **Act Mode:** Make minimal, targeted edits. Do not add new dependencies to `pyproject.toml`/`requirements.txt` without asking first.
+- **Verification:** After editing code, run the project's linter/type-checker (e.g., `ruff` / `mypy`) or test script to prove the changes work before finishing.
+
+## 4. Security & Privacy (Strict)
+- Never read, request, log, or hardcode real/sensitive data (CPFs, passwords, tokens, real spreadsheets) to protect privacy and comply with LGPD.
+- Strictly use environment variables (`.env`) for credentials/URLs and synthetic mock data for tests.
+
