@@ -8,11 +8,12 @@
 
 ## STATUS
 
-- Project structure, environment, and browser setup initialized.
-- Session/browser core modules and decision log (`DECISIONS.md`) in progress.
+- Project structure, environment, POM (Page Object Model) adopted and browser setup initialized.
+- Session/browser core modules and decision log (`DECISIONS.md`) set.
 - Reviewing edge cases, methods, and automation flow.
+- Currently mapping DOM selectors and business rules on the Pesq/REAP portal.
 
 ## STACK
 
 - PYTHON
-- PLAYWRIGHT
+- PATCHRIGHT
