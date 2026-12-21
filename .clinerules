@@ -3,8 +3,8 @@
 ## 1. Communication & Learning
 - Reply in **Portuguese (Brazil)**, directly and technically.
 - Briefly explain the *why* behind architectural choices and library features so I can learn from the diff.
-- Write clean, modular, idiomatic Python with strict **type hints**, but let **docstrings** for user (Google/NumPy style).
-- **No obvious inline comments:** Leave the code clean so I can write my own study notes after reviewing the diff.
+- Write clean, modular, idiomatic Python with strict **type hints**, but strictly let **docstrings** for the user (Google/NumPy style).
+- **No obvious inline comments:** Leave the code commentaries clean so I can write my own study or documental notes after reviewing the diff.
 
 ## 2. Architecture & Reusability (Automation)
 - **Page Object Model (POM):** Strictly separate locators/page interactions from business logic and form-filling flows so modules can be reused in future projects.

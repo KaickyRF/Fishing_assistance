@@ -1,4 +1,4 @@
-# Technical Decisions IA Agent Log (DECISIONS.md)
+# Technical Decisions (DECISIONS.md)
 
 ## DEC-001: Human-in-the-Loop (HitL) Authentication for gov.br
 - **Date:** 2026-12-04
@@ -45,4 +45,15 @@
 - **Cautions:** Requires downloading Patchright's patched Chromium binary via `patchright install chromium`.
 - **Supersedes:** DEC-003
 
+---
+# ^ REGISTERS ABOVE WERE MADE BY AI - A STRANGE INITIAL DECISION. BUT I THOUGHT THAT WOULD BE RIGHT IF I MADE THEM, FOR NOW ON, USING AGENT AI JUST TO GRAMATICAL CORRECTIONS (JUST BEING TRANSPARENT)
+---
 
+## DEC-006: Adopt entirely Playwright Page Object Model (POM) 
+- **Date:** 2026-12-20
+- **Applies to:** `src/reap/flow.py`, `src/reap/pages/`
+- **Problem:** Playwright recommends using POM when structuring automation projects. Initially, this project did not use POM properly, consolidating all interaction logic into a single file (`src/reap/flow.py`).
+- **Decision:** Adopt POM by creating `src/reap/pages/` to separate each web form page or step into different classes and files, orchestrated by `src/reap/flow.py`.
+- **Why:** Since REAP is a multi-step form, it is better to split each step's logic into its own file to avoid monolithic code, keeping `src/reap/flow.py` focused exclusively on workflow orchestration.
+- **Cautions:** Increases the number of files to maintain.
+- **Supersedes:** None
