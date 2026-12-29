@@ -1,19 +1,35 @@
-# WORKING ON IT... (DON'T HAVE A NAME YET)
+## REAPFLOW - FISHING ACTIVITY FORMS RPA
 
-## WHY THIS PROJECT
+Automated RPA pipeline built in Python Patchright to streamline the submission of the REAP (Relatório de Exercício da Atividade Pesqueira), eliminating redundant manual data entry across government web portals.
 
-**AUTOMATES THE REAP - "RELATÓRIO DE EXERCÍCIO DA ATIVIDADE PESQUEIRA", A DIGITAL FORM TO RECORD ANNUAL FISHING ACTIVITY.**
+## PROBLEM & MOTIVATION
 
-- GOTTA SAY, FROM PERSONAL EXPERIENCE, THAT IT IS VERY REDUNDANT AND DOING HUNDREDS OF IT PER DAY IS NOT A GOOD THING.
+**Submitting the annual fishing activity reports involves filling out a lot of redundant data with strict validation rules.**
+**Doing this manually is error-prone and consumes much time. This project automates the end-to-end process workflow, ensuring data consistency and resilience.**
 
-## STATUS
+## 📝 ARCHITECTURE
 
-- Project structure, environment, POM (Page Object Model) adopted and browser setup initialized.
-- Session/browser core modules and decision log (`DECISIONS.md`) set.
-- Reviewing edge cases, methods, and automation flow.
-- Currently mapping DOM selectors and business rules on the Pesq/REAP portal.
+The project is structured aiming maintainability and safe execution, adopting good code patterns:
 
-## STACK
+- **Browser Automation**: Built with Patchright, Playwright stealth fork, providing persistence and dealing with dynamic sensitive navigation.
+- **Page Object Model (POM)**: Separates core Browser and session custom settings (`src/core`) from the portal DOM selectors navigation (`src/reap/pages/`) and page interaction (`src/reap/flow.py`).
+	- POM uses Object-Oriented Programming to create clean, secure, and modular code in RPA automation.
+- **Technical Decisions log (DECISIONS.md)**: Details key decisions, trade-offs, edge cases, and constraints over development time.
+- **AI-Assisted Workflow (.clinerules)**: Uses the Visual Studio Code plugin Cline, integrating AI agents into development, with stated rules in `.clinerules` file.
 
-- PYTHON
-- PATCHRIGHT
+## 🛠️ STACK
+
+- LANGUAGE: PYTHON 3.X
+- AUTOMATION: PATCHRIGHT (Page Object Model)
+
+📈 ROADMAP
+
+- [x] Initial project file architecture setup
+- [x] Core browser and session configuration
+- [ ] Map DOM selectors and complete interaction flow
+- [ ] Add secure support for external data inputs (spreadsheets / tabular data)
+- [ ] Write automated tests
+
+📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
